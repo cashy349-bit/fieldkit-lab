@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RoadPulse • Ward desk</title><link rel=stylesheet href=/base.css>
+<nav><strong>RoadPulse / Civic</strong><a href=/ id=home>Recorder ↗</a><button id=lite>Motion</button></nav><div id=toast hidden></div>
+<small>LOCAL PILOT • COMMUNITY REPORTS</small><h1>Ward desk</h1>
+<p>Only people with the community link and this host can see reports. No government submission. Avoid faces, private places and number plates.</p>
+<div id=invite class=invite hidden></div>
+<section class=row id=totals></section>
+<div class=grid><div>
+<div class=row><h2>Repair queue</h2><button id=reload>Refresh</button><button id=pdf>Print / PDF</button></div>
+<div class=row><input id=filter placeholder="Filter by ward or street"><button id=near>Nearby</button></div>
+<p id=clusters></p><div id=queue></div>
+</div><div>
+<form id=form class=panel><h2>Report damage</h2>
+<label>ISSUE<select id=kind><option>Pothole</option><option>Speed breaker</option><option>Waterlogging</option><option>Bridge damage</option><option>Broken streetlight</option><option>Rough surface</option></select></label>
+<label>WARD<input required maxlength=40 id=ward></label><label>ROAD / LANDMARK<input required maxlength=80 id=place></label>
+<label>SEVERITY 1–5<input type=number id=severity min=1 max=5 value=3 required></label>
+<div class=row><input id=lat type=number step=any min=-85 max=85 placeholder=Latitude><input id=lon type=number step=any min=-180 max=180 placeholder=Longitude></div><p>Coordinates optional. Shared with viewers.</p>
+<label>PHOTO<input type=file id=before accept="image/*"></label>
+<button class=primary>Submit to local desk</button></form>
+<div class=panel><h2>Ward totals</h2><div id=wards></div><p id=award></p></div></div></div>
+<script src=/common.js></script><script src=/civic.js></script>

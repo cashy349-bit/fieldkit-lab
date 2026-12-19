@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RoadPulse · Trip recorder</title><link rel=stylesheet href=/base.css>
+<link rel=manifest href=/app.webmanifest><nav><strong><svg width="34" height="30" viewBox="0 0 34 30"><path d="M1 18h8l5-14 6 22 5-13 3 5h5" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/></svg>RoadPulse</strong><div class=row><a href=/council>Reports</a><a href=/bridge>ScreenBridge ↗</a><button id=lite>Motion</button></div></nav>
+<div id=toast hidden></div>
+<div class="row tools"><select id=vehicle aria-label=Vehicle><option>Car</option><option>Motorcycle</option><option>Bicycle</option><option>Bus</option><option>Ambulance</option><option>Truck</option></select><button id=cal>Calibrate</button><select id=weather aria-label=Conditions><option>Dry</option><option>Monsoon</option><option>After repair</option></select></div>
+<div class=grid><div>
+<div class=map><canvas id=map width=840 height=440></canvas><span id=mode>PREVIEW · SIMULATED ROUTE</span><span id=tag>15 s trial</span></div>
+<div class=metrics><div id=gauge><b id=speed>–</b><small>km/h</small></div><div><small>RIDE SCORE</small><b id=score>–</b><small id=grade>Awaiting data</small></div><div><small>DISTANCE</small><b id=dist>–</b><small id=average>GPS off</small></div></div>
+<section class=row><div><small>RIDE TIME</small><b id=clock>00:00</b></div><div><small>IMPACTS</small><b id=count>0</b></div><div><small>PEAK · m/s²</small><b id=peak>0.0</b></div></section>
+<div class=row><button class="primary record" id=start>Record ride</button><button id=demo>Simulate 15 s</button></div>
+<p id=note role=status>Mount the phone before recording. Try the simulated route first.</p>
+<div id=replay hidden class=panel><div class=row><button id=play>Replay</button><small id=pos></small><button id=next>Next impact →</button></div><input id=timeline type=range min=0 max=1000 value=1000 aria-label="Ride position"></div>
+<div class=panel style="margin-top:16px"><div class=row><h2>Street map</h2><button id=tiles>Load map</button></div><p>GPS traces work offline. Loading streets sends the viewed area to OpenStreetMap.</p><details><summary>Offline street data</summary><p>Choose a local GeoJSON FeatureCollection with LineString roads. This replaces online street tiles until reload.</p><input id=geo type=file accept=".json,.geojson"></details><div id=street hidden></div><div id=streetTools hidden class=row><button id=zoomIn>+</button><button id=zoomOut>−</button><button id=follow>Follow</button><button id=dark>Day / Night</button></div><p id=mapInfo></p></div>
+<div class=panel style="margin-top:16px"><h2>Repair check</h2><input id=routeName maxlength=50 placeholder="Road name • use the same name for repeats"><p id=summary>Save two rides with the same road name to compare scores.</p><div id=trend></div><p id=ranking></p><label>COMPARE SAVED ROUTES<input id=endpoints placeholder="Search by destination or route name"></label><div id=best></div></div>
+</div><div>
+<div class=panel>
+<div class=row><small>MOTION · LAST 10 S</small><small id=points>0 samples</small></div>
+<p id=gyro>Rotation • waiting for sensor</p><canvas id=wave width=840 height=240 style="margin:12px 0"></canvas>
+<div class=row><label for=limit>IMPACT TRIGGER</label><select id=limit><option value=2>2 m/s²</option><option value=3>3 m/s²</option><option value=4 selected>4 m/s²</option><option value=5>5 m/s²</option><option value=6>6 m/s²</option></select></div>
+<p>Orange markers indicate sudden motion. Speed bumps, braking and phone movement can also trigger them.</p>
+<label><input type=checkbox id=gps> Include GPS in live ride &amp; CSV</label>
+<p id=locationNote>GPS stays in this tab unless you save or export.</p>
+<div class=row><button id=store disabled>Save ride</button><button id=save disabled>CSV ↓</button><button id=print disabled>Report</button></div>
+</div>
+<div class=panel style="margin-top:14px"><small>ROAD DNA · 5 SECOND WINDOWS</small><canvas id=dna width=720 height=100></canvas><p id=details></p><div id=events></div></div>
+<div id=history><div class=row><h2>Saved rides</h2><small>THIS BROWSER</small></div><div id=list></div><p id=notice role=status>Export CSV for a permanent copy. New recordings replace unsaved rides.</p></div>
+</div></div>
+<script src=/common.js></script><script src=/map.js></script><script src=/motion.js></script>
+<style>@media print{nav a,#history,button,#replay,#gps,#locationNote,#note{display:none}body{color:black;background:white}.panel{color:black;background:white}small,label,section small,p{color:#333}}</style>

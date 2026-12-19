@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ScreenBridge • Studio</title><link rel=stylesheet href=/base.css><link rel=manifest href=/app.webmanifest>
+<body class=blue><nav><strong><svg width="32" height="30" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="22" height="17" rx="3"/><rect x="18" y="10" width="12" height="17" rx="2" fill="#101214"/></svg>ScreenBridge</strong><div class=row><a href=/ class=host>RoadPulse ↗</a><button id=lite>Motion</button></div></nav>
+<div id=toast hidden></div>
+<div class=row><small id=state>STUDIO • LOCAL</small><button class="host danger" id=panic>Disconnect all</button></div>
+<div class="panel viewer" id=request><h2>Request a connection</h2><input id=name maxlength=35 placeholder="Device nickname"><label><input type=checkbox id=basic> Compatibility mode (view only)</label> <button class=primary id=joinBtn>Request access</button><p id=pin>Confirm the code with the host.</p></div>
+<div class=grid><div>
+<div id=stage><canvas id=screen width=1280 height=720></canvas><img hidden alt="Waiting for video" id=still><video id=video playsinline autoplay muted hidden></video><div id=laser hidden></div></div>
+<div class="row tools"><button class="host primary" id=share>Share screen</button><button class=host id=test>Signal</button><button class=host id=race>Drive</button><button class=host id=board>Canvas</button><button class=host id=stop>Stop</button>
+<button id=full>Expand</button><button class=viewer id=sound>Play audio</button><button class=viewer id=pause>Pause</button><button id=snap>Save frame</button><button class=host id=record>Record</button><button id=pip>PiP</button></div>
+<div class="row tools viewer"><label>DISPLAY WALL <select id=wall><option>Full</option><option>Left</option><option>Right</option><option>Top left</option><option>Top right</option><option>Bottom left</option><option>Bottom right</option></select></label></div>
+<details class=host><summary>Capture settings</summary><div class=row>
+<select id=size><option>480</option><option selected>720</option><option>1080</option></select><select id=fps><option>10</option><option selected>20</option><option>30</option></select>
+<label><input type=checkbox id=audio> Include audio</label><label><input type=checkbox id=adapt checked> Adaptive bitrate</label></div><p>Apply resolution and FPS before starting. Choose a tab, window or display in the browser. Sharing replaces the previous source.</p></details>
+<div class=panel><div class=row><small id=stats>Waiting for stream</small><small id=battery></small></div><canvas id=graph width=640 height=64></canvas></div>
+<div class=panel id=drawBox>
+<h2>Shared canvas</h2><div class=row><input type=color id=color value="#79dfff"><select id=brush><option>Ink</option><option>Marker</option><option>Eraser</option></select><select id=layer><option>Layer 1</option><option>Layer 2</option><option>Layer 3</option></select><input id=weight type=range min=1 max=30 value=6 aria-label="Brush width"></div>
+<canvas id=paper width=1280 height=720></canvas>
+<div class=row><button id=undo>Undo</button><button id=redo>Redo</button><button id=clear>Clear</button><button id=png>PNG</button><button id=svg>SVG</button></div>
+<p>Draw on this pad. The host can choose Canvas above to broadcast it. Transparent exports omit the backdrop.</p></div>
+</div><div>
+<div class="panel host"><div class=row><h2>Devices</h2><button id=renew>New QR</button></div>
+<div id=invite class=invite></div><p id=info>Use --lan to connect other devices.</p><div id=peers></div>
+<label id=native hidden><input id=desktop type=checkbox> Windows controls · 5 min</label>
+<p id=hint>Matching codes identify pairing requests. Check the phone before approving.</p></div>
+<div class="panel viewer"><button id=leave>Disconnect</button><p id=rights>Waiting for approval</p></div>
+<details><summary>Remembered devices</summary><p>Nicknames are hints only. Always match the current pairing code.</p><div id=remembered></div></details><div class=panel><small>CONNECTION LOG</small><div id=log></div></div>
+<div class=panel id=transferBox><h2>Transfer</h2>
+<div id=drop>Drop files or choose below<input id=files type=file multiple></div>
+<select id=dest aria-label="Send to device"></select><button id=sendFiles>Offer files</button><div id=transfers></div>
+<p>Approve each incoming file. Re-offer the same file to resume a partial transfer during this session.</p>
+<textarea id=copy placeholder="Paste text to share"></textarea><div class=row><button id=sendText>Send text</button><button id=clipboard>Copy text</button></div></div>
+</div></div>
+<div class=panel id=controls>
+<div class=row><h2>Control deck</h2><select id=deck><option>Touchpad</option><option>Keyboard</option><option>Presentation</option><option>Gamepad</option><option>Racing</option></select></div>
+<p id=feedback>Try locally. Remote input requires host approval.</p>
+<div id=pad class=pad>Drag to point · tap to click · two fingers to scroll or zoom</div>
+<div class=row id=keys></div>
+<div id=keyboard hidden><textarea id=typed placeholder="Type into the shared scratchpad"></textarea><button id=typeBtn>Send to scratchpad</button><div id=numbers class=row></div></div>
+<div id=game hidden><div class=game><div class=stick id=leftStick>L</div><div id=abxy></div><div class=stick id=rightStick>R</div></div>
+<div class=row><label>SENSITIVITY<input id=gain type=range value=10 min=2 max=25></label><button id=tilt>Tilt steering</button><button id=layout>Swap sides</button><button id=savePad>Save profile</button></div></div>
+<div id=shortcuts class=row></div><button id=custom>+ Shortcut</button>
+<p id=scratch></p><button class=host id=useText>Copy scratchpad</button></div>
+<p>Private network only. Browser media and file channels use WebRTC. Use trusted HTTPS for signaling before sharing anything private. Viewers can save what they see.</p>
+<script src=/common.js></script><script src=/bridge.js></script>
